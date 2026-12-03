@@ -1,0 +1,3 @@
+import Section from './Section';import {education} from '../data/education';import {personal as p} from '../data/personalInfo';
+export default function Education(){return(<Section id="education" alt eyebrow="06 / education" title="Education.">
+<div className="grid gap-5">{education.map(e=><div key={e.title} className={`card ${e.main?'border-acc/50':''}`}><p className="font-mono text-xs text-acc2">{e.date}</p><h3 className={`font-bold ${e.main?'text-2xl':'text-lg'}`}>{e.title}</h3><p className="text-mute">{e.school}</p>{e.main&&p.cgpa&&<p className="mt-2 text-sm">CGPA: <span className="text-acc font-semibold">{p.cgpa}</span></p>}</div>)}</div></Section>)}

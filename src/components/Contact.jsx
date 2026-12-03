@@ -1,0 +1,15 @@
+import {useState} from 'react';import Section from './Section';import {Github,Linkedin,Mail} from 'lucide-react';import {personal as p} from '../data/personalInfo';
+const F=[['name','Name','text'],['email','Email','email'],['subject','Subject','text']];
+// To use a real form service, replace the mailto block in submit() with a fetch() POST to Formspree/Web3Forms/EmailJS.
+export default function Contact(){const [v,setV]=useState({name:'',email:'',subject:'',message:''}),[e,setE]=useState({}),[st,setSt]=useState('idle');
+const submit=ev=>{ev.preventDefault();const er={};F.forEach(([k,l])=>!v[k].trim()&&(er[k]=l+' is required'));if(v.email&&!/^\S+@\S+\.\S+$/.test(v.email))er.email='Enter a valid email';if(v.message.trim().length<10)er.message='Message must be at least 10 characters';setE(er);if(Object.keys(er).length)return;
+if(!p.email){setE({form:'Email address is not configured yet. Please reach out via LinkedIn.'});return}
+setSt('loading');window.location.href=`mailto:${p.email}?subject=${encodeURIComponent(v.subject)}&body=${encodeURIComponent(v.message+'\n\n— '+v.name+' ('+v.email+')')}`;setTimeout(()=>setSt('success'),600)};
+const cls='w-full bg-bg2 border border-line rounded-lg px-4 py-3 focus:outline-none focus:border-acc';
+return(<Section id="contact" eyebrow="09 / contact" title="Let's build something meaningful.">
+<div className="grid lg:grid-cols-2 gap-10"><div><p className="text-mute">I'm always interested in connecting with developers, collaborating on projects, and exploring backend development opportunities.</p>
+<ul className="mt-6 space-y-3">{p.email&&<li><a className="inline-flex gap-2 hover:text-acc" href={'mailto:'+p.email}><Mail/>{p.email}</a></li>}<li><a className="inline-flex gap-2 hover:text-acc" href={p.linkedin} target="_blank" rel="noreferrer"><Linkedin/>LinkedIn</a></li><li><a className="inline-flex gap-2 hover:text-acc" href={p.github} target="_blank" rel="noreferrer"><Github/>GitHub</a></li></ul></div>
+<form onSubmit={submit} noValidate className="space-y-4">{F.map(([k,l,t])=><div key={k}><label htmlFor={k} className="text-sm text-mute">{l}</label><input id={k} type={t} value={v[k]} onChange={x=>setV({...v,[k]:x.target.value})} aria-invalid={!!e[k]} aria-describedby={e[k]?k+'-e':undefined} className={cls}/>{e[k]&&<p id={k+'-e'} role="alert" className="text-red-400 text-sm">{e[k]}</p>}</div>)}
+<div><label htmlFor="message" className="text-sm text-mute">Message</label><textarea id="message" rows="5" value={v.message} onChange={x=>setV({...v,message:x.target.value})} aria-invalid={!!e.message} className={cls}/>{e.message&&<p role="alert" className="text-red-400 text-sm">{e.message}</p>}</div>
+{e.form&&<p role="alert" className="text-red-400 text-sm">{e.form}</p>}{st==='success'&&<p role="status" className="text-green-400 text-sm">Your email app should open with the message ready to send.</p>}
+<button className="btn btn-p" disabled={st==='loading'}>{st==='loading'?'Opening…':'Send Message'}</button></form></div></Section>)}

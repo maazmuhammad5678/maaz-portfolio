@@ -1,0 +1,4 @@
+import {Github,Linkedin,Mail,ArrowUp} from 'lucide-react';import {personal as p} from '../data/personalInfo';
+export default function Footer(){return(<footer className="border-t border-line py-8"><div className="max-w-6xl mx-auto px-5 flex flex-col md:flex-row gap-4 items-center justify-between text-sm text-mute">
+<div><p>Designed and developed by Muhammad Maaz Bin Aamir.</p><p>© {new Date().getFullYear()} All rights reserved.</p></div>
+<div className="flex gap-4 items-center"><a aria-label="GitHub" href={p.github} target="_blank" rel="noreferrer"><Github size={18}/></a><a aria-label="LinkedIn" href={p.linkedin} target="_blank" rel="noreferrer"><Linkedin size={18}/></a>{p.email&&<a aria-label="Email" href={'mailto:'+p.email}><Mail size={18}/></a>}<a href="#home" className="inline-flex items-center gap-1 hover:text-acc"><ArrowUp size={16}/>Back to top</a></div></div></footer>)}

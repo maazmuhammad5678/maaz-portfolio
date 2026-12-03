@@ -1,0 +1,21 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+:root,[data-theme=midnight]{--bg:8 13 29;--bg2:17 26 48;--card:20 30 53;--ink:244 245 250;--mute:160 170 192;--acc:255 184 63;--acc2:98 199 232;--line:34 48 79}
+[data-theme=ocean]{--bg:6 18 28;--bg2:10 28 44;--card:12 34 52;--ink:236 246 252;--mute:150 176 196;--acc:34 211 238;--acc2:167 139 250;--line:24 56 82}
+[data-theme=forest]{--bg:8 20 16;--bg2:12 30 24;--card:15 36 29;--ink:238 248 242;--mute:150 180 164;--acc:74 222 128;--acc2:250 204 21;--line:28 60 48}
+[data-theme=rose]{--bg:16 10 28;--bg2:24 16 42;--card:29 19 50;--ink:248 242 252;--mute:176 160 200;--acc:244 114 182;--acc2:167 139 250;--line:52 38 84}
+[data-theme=light]{--bg:248 250 252;--bg2:238 242 247;--card:255 255 255;--ink:15 23 42;--mute:71 85 105;--acc:217 119 6;--acc2:2 132 199;--line:203 213 225}
+body{transition:background-color .4s,color .4s}
+@keyframes rise{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
+@keyframes blink{50%{opacity:0}}
+.reveal{opacity:0}.reveal.in{animation:rise .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0ms)}
+.cursor{animation:blink 1s steps(1) infinite}
+.btn-p{position:relative;overflow:hidden}
+.btn-p::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgb(255 255 255/.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s}
+.btn-p:hover::after{transform:translateX(120%)}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{@apply bg-bg text-ink font-sans antialiased overflow-x-hidden}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1!important}html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.card{@apply bg-card border border-line rounded-2xl p-6 transition hover:border-acc/50 hover:-translate-y-1}
+.badge{@apply font-mono text-xs px-2.5 py-1 rounded-md bg-bg2 border border-line text-acc2}
+.btn{@apply inline-flex items-center gap-2 px-5 py-3 rounded-lg font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-acc2}
+.btn-p{@apply bg-acc text-bg hover:brightness-110}.btn-s{@apply border border-line hover:border-acc text-ink}
