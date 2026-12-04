@@ -6,6 +6,8 @@
 [data-theme=light]{--bg:248 250 252;--bg2:238 242 247;--card:255 255 255;--ink:15 23 42;--mute:71 85 105;--acc:217 119 6;--acc2:2 132 199;--line:203 213 225}
 body{transition:background-color .4s,color .4s}
 @keyframes rise{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.marquee{animation:marquee 35s linear infinite}
 @keyframes blink{50%{opacity:0}}
 .reveal{opacity:0}.reveal.in{animation:rise .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0ms)}
 .cursor{animation:blink 1s steps(1) infinite}

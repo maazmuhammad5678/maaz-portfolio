@@ -1,0 +1,3 @@
+const items=['Node.js','Express.js','MongoDB','Mongoose','MySQL','JWT','REST APIs','JavaScript','Java','C++','SQL','Git','GitHub','Postman','Vercel'];
+export default function TechMarquee(){return(<div aria-label="Technologies I work with" className="relative z-10 border-y border-line bg-bg/60 backdrop-blur overflow-hidden py-5 group">
+<div className="marquee flex w-max group-hover:[animation-play-state:paused]">{[0,1].map(k=><ul key={k} aria-hidden={k===1} className="flex shrink-0 items-center gap-12 pr-12">{items.map(i=><li key={i} className="text-lg font-semibold text-mute whitespace-nowrap">{i}</li>)}</ul>)}</div></div>)}
