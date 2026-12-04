@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # Muhammad Maaz Bin Aamir — Developer Portfolio
 
 Welcome to my personal developer portfolio! This repository contains the source code for my portfolio website, showcasing my technical skills, projects, experience, certifications, and journey as a Computer Science student.
@@ -293,4 +293,4 @@ This portfolio is built with Vite and can be deployed using Vercel.
 **Building. Learning. Improving. Creating.**
 
 Thank you for visiting my portfolio!
->>>>>>> 3917288 (Replace portfolio and update README)
+
