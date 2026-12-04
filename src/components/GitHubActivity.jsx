@@ -1,8 +1,46 @@
-import {useEffect,useState} from 'react';import Section from './Section';import {Star} from 'lucide-react';import {personal as p} from '../data/personalInfo';
-export default function GitHubActivity(){const [s,setS]=useState({status:'loading',repos:[]});
-useEffect(()=>{const ac=new AbortController();fetch(`https://api.github.com/users/${p.githubUser}/repos?sort=updated&per_page=6`,{signal:ac.signal}).then(r=>{if(!r.ok)throw new Error(r.status===403?'rate':'err');return r.json()}).then(d=>setS({status:'ok',repos:d.filter(r=>!r.fork)})).catch(e=>e.name!=='AbortError'&&setS({status:e.message==='rate'?'rate':'error',repos:[]}));return()=>ac.abort()},[]);
-return(<Section id="github" alt eyebrow="08 / github" title="GitHub activity.">
-{s.status==='loading'&&<p className="text-mute">Loading repositories…</p>}
-{(s.status==='error'||s.status==='rate')&&<p className="text-mute">{s.status==='rate'?'GitHub rate limit reached. ':'Could not load repositories. '}<a className="text-acc2 underline" href={p.github} target="_blank" rel="noreferrer">View my GitHub profile</a>.</p>}
-<div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">{s.repos.map(r=><a key={r.id} href={r.html_url} target="_blank" rel="noreferrer" className="card block"><h3 className="font-semibold break-words">{r.name}</h3><p className="mt-2 text-sm text-mute">{r.description||'No description'}</p><div className="mt-4 flex gap-4 text-xs font-mono text-acc2">{r.language&&<span>{r.language}</span>}<span className="inline-flex items-center gap-1"><Star size={12}/>{r.stargazers_count}</span></div></a>)}</div>
-<a className="btn btn-s mt-8" href={p.github} target="_blank" rel="noreferrer">Visit GitHub profile</a></Section>)}
+
+import Section from './Section';
+import { Github, ExternalLink } from 'lucide-react';
+import { personal as p } from '../data/personalInfo';
+
+export default function GitHubActivity() {
+  return (
+    <Section
+      id="github"
+      alt
+      eyebrow="08 / github"
+      title="GitHub activity."
+    >
+      <div className="card p-8 sm:p-10">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div>
+            <div className="flex items-center gap-3 mb-4">
+              <Github size={30} className="text-acc2" />
+              <h3 className="text-xl font-semibold">
+                Explore my GitHub.
+              </h3>
+            </div>
+
+            <p className="text-mute max-w-xl leading-relaxed">
+              I regularly work on backend development projects,
+              REST APIs, authentication systems, and database-driven
+              applications. Explore my repositories to see my code
+              and development work.
+            </p>
+          </div>
+
+          <a
+            className="btn btn-s inline-flex items-center gap-2 shrink-0"
+            href={p.github}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Github size={17} />
+            Visit GitHub
+            <ExternalLink size={14} />
+          </a>
+        </div>
+      </div>
+    </Section>
+  );
+}
