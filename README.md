@@ -30,12 +30,11 @@ I continuously improve my skills through practical projects, internships, and ha
 ## Tech Stack
 
 **Programming Languages**
->>>>>>> 3917288 (Replace portfolio and update README)
 - C++
 - Java
 - JavaScript
 
-<<<<<<< HEAD
+
 ### Backend Development
 =======
 **Frontend Development**
@@ -45,7 +44,6 @@ I continuously improve my skills through practical projects, internships, and ha
 - Tailwind CSS
 
 **Backend Development**
->>>>>>> 3917288 (Replace portfolio and update README)
 - Node.js
 - Express.js
 - RESTful APIs
@@ -53,25 +51,18 @@ I continuously improve my skills through practical projects, internships, and ha
 - Role-Based Access Control (RBAC)
 - Middleware
 
-<<<<<<< HEAD
 ### Databases
 =======
 **Databases**
->>>>>>> 3917288 (Replace portfolio and update README)
 - MongoDB
 - Mongoose
 - MySQL
 
-<<<<<<< HEAD
-### Tools & Technologies
-=======
 **Tools & Technologies**
->>>>>>> 3917288 (Replace portfolio and update README)
 - Git & GitHub
 - Postman
 - VS Code
 - Vercel
-<<<<<<< HEAD
 
 ## Projects
 
